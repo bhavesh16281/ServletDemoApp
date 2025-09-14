@@ -1,7 +1,10 @@
 package com.bhavesh16281;
 
+import jakarta.servlet.ServletConfig;
+import jakarta.servlet.ServletContext;
 //import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -9,9 +12,10 @@ import jakarta.servlet.http.HttpServletResponse;
 //import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
+import java.io.PrintWriter;
 //import java.io.PrintWriter;
 
-
+@WebServlet("/add") //This annotation is to declare this is a servlet and must be executed for the mentioned path
 public class AddServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
        
@@ -51,7 +55,7 @@ public class AddServlet extends HttpServlet {
 		response.sendRedirect("square");
 		*/
 		
-		//This logic is for calling SquareServlet from this servlet using sendRedirect cookie object
+		/* This logic is for calling SquareServlet from this servlet using sendRedirect cookie object
 		int i = Integer.parseInt(request.getParameter("num1"));
 		int j = Integer.parseInt(request.getParameter("num2"));
 		int result = i+j;
@@ -59,7 +63,23 @@ public class AddServlet extends HttpServlet {
 		Cookie cookie = new Cookie("result", result+"");
 		response.addCookie(cookie);
 		response.sendRedirect("square");
+		*/
 		
+		/*This logic is for Servlet COntext to get values set in web.xml file
+		
+		ServletContext context = getServletContext();
+		String myPhone = (String) context.getInitParameter("MyPhone");
+		PrintWriter out = response.getWriter();
+		out.println("My Phone is "+ myPhone);
+		*/
+		
+		//This logic is for Servlet Config to get values set in web.xml for AddServlet specifically
+		
+		ServletConfig config =getServletConfig();
+		String myPhone = config.getInitParameter("MyPhone");
+		PrintWriter out = response.getWriter();
+		out.println("My Phone is "+myPhone);
 	}
+
 
 }
